@@ -7,6 +7,7 @@ relative to the folder of the recipe.
 model: annual_water_yield          # annual_water_yield, seasonal_water_yield, carbon or crop_production
 name: andalucia
 area: watersheds.gpkg              # a vector file, or a region of MonitorEO, e.g. {wdpa_id: 389011}
+area_source: {basin_id: [2080703400], upstream: true}  # optional: where the area file came from
 project: my-project                # Earth Engine project (optional: EE_PROJECT, or the shared account)
 crs: EPSG:25830                    # one CRS for every input: InVEST does not mix projections
 resolution: 100                    # pixel size in metres
@@ -30,6 +31,7 @@ parameters:
 |---|---|
 | `model` | The model to run (see [Models](Models)). |
 | `area` | The study area: a vector file or a region of MonitorEO. The grid covers its rectangle; with a vector file, ecoser sets NoData outside its outline, so the totals of InVEST count only the area. |
+| `area_source` | Optional: where the area file came from (a region of MonitorEO, `{file: ...}` or `{bbox: [...]}`), as the app writes it with the study area, to make the file again. ecoser does not read it. |
 | `project` | The Earth Engine project. Without it, `EE_PROJECT`, and without both, the shared account of MonitorEO. |
 | `crs`, `resolution` | The grid of every input (metres). All rasters are downloaded or resampled to it. |
 | `period`, `season` | The default period of the Earth Engine inputs with dates. |

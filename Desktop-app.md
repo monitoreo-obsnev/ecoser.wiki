@@ -34,7 +34,29 @@ the repository: `pip install -e .` in the environment of `environment.yml`, and 
 
 1. **Projects.** Create a project from an example recipe. A project is a folder in `~/ecoser/projects/`: its recipe
    (`recipe.yaml`), the files you upload (`files/`) and its runs (`runs/`).
-2. **Recipe.** Upload your data and tables (rasters as GeoTIFF, vectors as GeoPackage, tables as CSV). Then, in the
+2. **Study area and period**, the first step of a new project. The study area is, on a map:
+   - a *protected area* of WDPA or an *administrative unit* (FAO GAUL levels 1 and 2, or a municipality of Spain),
+     found by its name;
+   - *watersheds of HydroBASINS* (Lehner & Grill 2013, [10.1002/hyp.9740](https://doi.org/10.1002/hyp.9740)): show
+     those of a level (4, large, to 12, a few km²) around a point, click the ones of your study and keep *with every
+     basin upstream* to model whole catchments (each becomes the union of the basin and of all that drain into it);
+   - an *uploaded file*: a zipped shapefile (with its `.shp`, `.shx`, `.dbf` and `.prj`), a GeoPackage or a GeoJSON,
+     in any CRS (it must have one); its polygons are kept, named by a field `name` or `nombre` if there is one;
+   - a *rectangle* in degrees.
+
+   The regions of MonitorEO are downloaded from Earth Engine with the account of the sidebar. The area becomes the file
+   `files/study_area.gpkg` of the project, with the integer fields `ws_id` and `subws_id` (1, 2, ...: one per polygon),
+   so that it is also the watersheds of Annual Water Yield, the area of interest of Seasonal Water Yield or the polygons
+   of Crop Production (unless you untick it); the recipe keeps where it came from (`area_source`). The app suggests a
+   projected CRS, the UTM zone of the centre of the area (of ETRS89 in Europe, EPSG:258zz; of WGS 84 elsewhere), and the
+   finest pixel of 30, 50, 100, 200... m whose grid has at most 10 million pixels; change them if you need.
+
+   The **period** is that of the variables that change in time (precipitation, evapotranspiration...; Carbon and Crop
+   Production have none: their maps are of one date): the climate normal 1991-2020, the last 10 full years, the last
+   full year, or any dates. The app warns of an input whose data begin after the period starts or end before it ends
+   (as the copy of the Earth Engine data catalog of MonitorEO says), and of a period under 10 years for the water
+   models, whose results are means of catchments without change of storage.
+3. **Recipe.** Upload your data and tables (rasters as GeoTIFF, vectors as GeoPackage, tables as CSV). Then, in the
    form, choose for every input of the model where it comes from:
    - *Earth Engine: source of ecoser*, as in the example recipes (see [Data sources](Data-sources));
    - *Earth Engine: catalog of MonitorEO*, any of its variables, with the metric over the period;
@@ -45,11 +67,11 @@ the repository: `pip install -e .` in the environment of `environment.yml`, and 
    and the period; and the parameters, each with its explanation (see [Parameters](Parameters)). The tab *Recipe (YAML)*
    shows and edits the same recipe. The panel *Check* lists every problem, with the checks of `ecoser check`, and what
    MonitorEO will download.
-3. **Run.** It says first whether the run computes in Google Earth Engine and with which project: the **shared account
+4. **Run.** It says first whether the run computes in Google Earth Engine and with which project: the **shared account
    of MonitorEO** (by default; its quota belongs to everyone) or **your project** (sidebar). The account of the
    sidebar wins over a `project:` written in the recipe, and the app warns when they differ. The run goes in another
    process, with its log live; it can be cancelled. One run at a time.
-4. **Results.** For each run: a preview of each raster (colours between its 2nd and 98th percentiles, NoData
+5. **Results.** For each run: a preview of each raster (colours between its 2nd and 98th percentiles, NoData
    transparent) with its summary (pixels, minimum, mean, maximum, sum), the attribute tables of the vectors (results by
    watershed or polygon: the ones to interpret), the tables, and the folder of the run as a zip: the recipe as it ran,
    its log, the inputs as InVEST read them and every output, with `ecoser_run.json` (versions and arguments, to repeat
