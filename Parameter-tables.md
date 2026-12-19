@@ -12,6 +12,13 @@ Each table is a CSV with the columns that InVEST reads and, on every row:
 `lucode` is an integer and unique. Values are numbers within their range. The templates `*_plantilla.csv` have only
 the header: **there are no default values without a source**. ecoser passes to InVEST only the columns it reads.
 
+**Tables of InVEST.** A table of yours as InVEST reads it (e.g. from a project of the InVEST Workbench or its sample
+data) is accepted as it is: its column names in any case (`LULC_veg`, `Kc`), separated by commas or semicolons, with
+or without the BOM that Excel writes, and other columns (a description) ignored. Without `source` and `scope`, or with
+rows without a source, it **runs with a warning** (in the panel *Check* of the app, in `ecoser check` and in the log
+and `ecoser_run.json` of the run): its results cannot be traced to their values until you add where they come from.
+The tables of ecoser itself must have them on every row.
+
 | Template | Model | Planned sources |
 |---|---|---|
 | `awy_biophysical_plantilla.csv` | Annual Water Yield | Mean annual Kc (FAO-56, Allen et al. 1998); root depth by biome (Schenk & Jackson 2002) |
