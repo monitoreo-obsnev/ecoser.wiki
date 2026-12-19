@@ -34,22 +34,27 @@ the repository: `pip install -e .` in the environment of `environment.yml`, and 
 
 1. **Projects.** Create a project from an example recipe. A project is a folder in `~/ecoser/projects/`: its recipe
    (`recipe.yaml`), the files you upload (`files/`) and its runs (`runs/`).
-2. **Study area and period**, the first step of a new project. The study area is, on a map:
+2. **Study area and period**, the first step of a new project. The study area is, on a map (OpenStreetMap, or the
+   imagery of Esri from the layers button; the map needs the internet):
+   - *drawn on the map*: one or more polygons or rectangles, with the tools on its left (draw, edit, move, remove);
+   - *watersheds of HydroBASINS* (Lehner & Grill 2013, [10.1002/hyp.9740](https://doi.org/10.1002/hyp.9740)): choose a
+     level (4, large, to 12, a few km²), move the map to your study, press *Show the watersheds of this view*, click
+     the ones of your study (again to drop one) and keep *with every basin upstream* to model whole catchments (each
+     becomes the union of the basin and of all that drain into it);
    - a *protected area* of WDPA or an *administrative unit* (FAO GAUL levels 1 and 2, or a municipality of Spain),
      found by its name;
-   - *watersheds of HydroBASINS* (Lehner & Grill 2013, [10.1002/hyp.9740](https://doi.org/10.1002/hyp.9740)): show
-     those of a level (4, large, to 12, a few km²) around a point, click the ones of your study and keep *with every
-     basin upstream* to model whole catchments (each becomes the union of the basin and of all that drain into it);
-   - an *uploaded file*: a zipped shapefile (with its `.shp`, `.shx`, `.dbf` and `.prj`), a GeoPackage or a GeoJSON,
-     in any CRS (it must have one); its polygons are kept, named by a field `name` or `nombre` if there is one;
-   - a *rectangle* in degrees.
+   - an *uploaded file*: a zipped shapefile (with its `.shp`, `.shx`, `.dbf` and `.prj`; also as the Finder of macOS
+     zips it), a GeoPackage or a GeoJSON, in any CRS (it must have one); its polygons are kept, named by a field `name`
+     or `nombre` if there is one.
 
    The regions of MonitorEO are downloaded from Earth Engine with the account of the sidebar. The area becomes the file
    `files/study_area.gpkg` of the project, with the integer fields `ws_id` and `subws_id` (1, 2, ...: one per polygon),
    so that it is also the watersheds of Annual Water Yield, the area of interest of Seasonal Water Yield or the polygons
    of Crop Production (unless you untick it); the recipe keeps where it came from (`area_source`). The app suggests a
    projected CRS, the UTM zone of the centre of the area (of ETRS89 in Europe, EPSG:258zz; of WGS 84 elsewhere), and the
-   finest pixel of 30, 50, 100, 200... m whose grid has at most 10 million pixels; change them if you need.
+   finest pixel of 30, 50, 100, 200... m whose grid has at most 10 million pixels (a new area in the same CRS keeps the
+   pixel of the recipe); change them if you need. The recipe keeps in `recipe.yaml.bak` the last text not written by
+   the app (the example recipe, or yours), with its comments.
 
    The **period** is that of the variables that change in time (precipitation, evapotranspiration...; Carbon and Crop
    Production have none: their maps are of one date): the climate normal 1991-2020, the last 10 full years, the last
