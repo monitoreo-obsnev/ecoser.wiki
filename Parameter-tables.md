@@ -13,8 +13,8 @@ Each table is a CSV with the columns that InVEST reads and, on every row:
 the header: **there are no default values without a source**. ecoser passes to InVEST only the columns it reads.
 
 **Tables of InVEST.** A table of yours as InVEST reads it (e.g. from a project of the InVEST Workbench or its sample
-data) is accepted as it is: its column names in any case (`LULC_veg`, `Kc`), separated by commas or semicolons, with
-or without the BOM that Excel writes, and other columns (a description) ignored. Without `source` and `scope`, or with
+data) is accepted as it is: its column names in any case (`LULC_veg`, `Kc`), separated by commas, semicolons or tabs, with
+or without the BOM that Excel writes, and other columns (a description) and empty rows ignored. A Kc table of yours behind a curve-number table built by ecoser is accepted the same way. Without `source` and `scope`, or with
 rows without a source, it **runs with a warning** (in the panel *Check* of the app, in `ecoser check` and in the log
 and `ecoser_run.json` of the run): its results cannot be traced to their values until you add where they come from.
 The tables of ecoser itself must have them on every row.
