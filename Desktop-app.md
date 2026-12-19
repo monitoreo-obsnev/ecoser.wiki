@@ -33,7 +33,8 @@ the repository: `pip install -e .` in the environment of `environment.yml`, and 
 ## Use
 
 1. **Projects.** Create a project from an example recipe. A project is a folder in `~/ecoser/projects/`: its recipe
-   (`recipe.yaml`), the files you upload (`files/`) and its runs (`runs/`).
+   (`recipe.yaml`), the files you upload (`files/`) and its runs (`runs/`). Or **import the parameters of InVEST
+   Workbench**: see [Recipes](Recipes#from-the-parameters-of-invest-workbench).
 2. **Study area and period**, the first step of a new project. The study area is, on a map (OpenStreetMap, or the
    imagery of Esri from the layers button; the map needs the internet):
    - *drawn on the map*: one or more polygons or rectangles, with the tools on its left (draw, edit, move, remove);

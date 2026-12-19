@@ -40,6 +40,28 @@ parameters:
 | `parameters` | The scalar parameters of the model, each with its unit. |
 | `validation` | The observations to check the results against (in progress). |
 
+## From the parameters of InVEST Workbench
+
+A parameter set saved by InVEST Workbench (*File > Save as > Parameters only*, `.invest.json`, or the `.invs.json` of
+older versions) of Carbon, Annual Water Yield, Seasonal Water Yield or Crop Production (percentile) becomes a recipe:
+in the app, *Projects > Or import the parameters of InVEST Workbench* (a new project); on the command line,
+`ecoser import parameters.invest.json recipe.yaml` (it does not overwrite a file).
+
+- Each file, table and parameter of the parameter set goes to its input, table or parameter of the recipe (`{file:
+  ...}` for the files, with their paths as the parameter set gives them, made absolute against its folder).
+- The study area (`area`) is the vector of the model: the watersheds of Annual Water Yield, the AOI of Seasonal Water
+  Yield or the polygons of Crop Production. Carbon has none: set it in the step *Study area and period*.
+- `crs` and `resolution` are those of the land cover, if it is projected in metres with an EPSG code; otherwise set
+  them in that step.
+- What ecoser does not compute is left out: valuation (Carbon, Annual Water Yield), water demand, a local recharge,
+  climate zones or a monthly alpha of your own (Seasonal Water Yield). The args of older versions of InVEST are read
+  where they map to the current ones (`lulc_cur_path`, `lulc_fut_path`, the model `hydropower_water_yield`); folders
+  of monthly rasters (`precip_dir`, `et0_dir`) and `model_data_path` are left out with a note of what to give instead.
+
+The notes of the import (what was left out, the files that are not on the computer) are at the top of the recipe.
+Then complete it, or change any input to the data of MonitorEO, in the step *Recipe*. A parameter set saved by the
+Workbench on another computer has the paths of that one: upload the files in the step *Recipe*.
+
 ## Land cover and other maps of classes
 
 An input that holds class codes (land cover, crops, soil groups) needs `categorical: true`. MonitorEO then never
