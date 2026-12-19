@@ -40,7 +40,7 @@ parameters:
 | `parameters` | The scalar parameters of the model, each with its unit. |
 | `validation` | The observations to check the results against (in progress). |
 
-## Recipes that run anywhere
+## Recipes without files
 
 `global_carbon`, `global_awy` and `global_swy` (in `src/ecoser/recipes/`, offered first when a project is created in
 the app) take every input from Earth Engine through MonitorEO and build their tables from maps of the study area, so
@@ -49,7 +49,7 @@ they need no file of yours. Each value of the tables says its source in the colu
 | Recipe | Tables built | From |
 |---|---|---|
 | `global_carbon` | `carbon_pools: {from: maps, dead: ipcc2006, forest: [10, 95]}` | the mean over each class of ESA WorldCover of the biomass carbon of Spawn et al. (2020) and the soil organic carbon of SoilGrids 2.0; the litter of the forests, the Tier 1 value of IPCC (2006, Vol. 4, Table 2.2) of the climate of each pixel (TerraClimate: mean temperature, precipitation and PET of the period), the mean of broadleaf deciduous and needleleaf evergreen forests, as WorldCover does not tell them apart; no dead wood, which that table does not give |
-| `global_awy` | `biophysical: {from: maps, ndvi_soil: p2, ndvi_veg: p98}`; the PAWC | each class of WorldCover in each biome of RESOLVE (a code class × 100 + biome): root depth, the D95 of Schenk & Jackson (2002, Table 4) of the vegetation of the biome (`resolve_sj2002.csv`); Kc, the mean over its pixels of the annual Kc of FAO-56 of each pixel (the monthly Kc from the NDVI and the height, weighted by the monthly ET0); open water 1.05; a class outside 0.15–1.2 is said with the run. The PAWC from the layers of SoilGrids 2.0 down to the depth to bedrock |
+| `global_awy` | `biophysical: {from: maps, ndvi_soil: p2, ndvi_veg: p98}`; the PAWC | each class of WorldCover in each biome of RESOLVE (a code class × 100 + biome): root depth, the D95 of Schenk & Jackson (2002, Table 4) of the vegetation of the biome (`resolve_sj2002.csv`); Kc, the mean over its pixels of the annual Kc of FAO-56 of each pixel (the monthly Kc from the NDVI and the height, weighted by the monthly ET0); open water 1.05; a class outside 0.15–1.25 (FAO-56, Eq. 72) is said with the run. The PAWC from the layers of SoilGrids 2.0 down to the depth to bedrock |
 | `global_swy` | `biophysical: {cn: tr55, kc: fao56, lulc: worldcover, ...}`, `rain_events: {from: maps}` | the curve numbers of TR-55 Table 2-2 for each class of WorldCover (`worldcover_tr55.csv`) and hydrologic soil group of HiHydroSoil v2.0 (its dual groups A/D, B/D, C/D as D, undrained, NEH 630 Ch. 7); the monthly Kc of FAO-56 of each pixel; the rain events, the mean over the area of the days of each month with 1 mm of rain or more of ERA5-Land (the key `above` of monitoreo) |
 
 The depth to bedrock of `global_awy` is that of MonitorEO, which covers Spain (the Peninsula, the Balearic and the
