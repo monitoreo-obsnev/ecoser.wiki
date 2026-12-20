@@ -6,6 +6,7 @@
 - [Recipes](Recipes)
 - [Models](Models)
 - [Methods](Methods)
+- [Inputs and parameters](Inputs-and-parameters)
 - [Parameters](Parameters)
 - [Parameter tables](Parameter-tables)
 - [Data sources](Data-sources)
